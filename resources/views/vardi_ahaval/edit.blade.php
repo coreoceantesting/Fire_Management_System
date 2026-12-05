@@ -140,7 +140,7 @@
                                 <span class="text-danger error-text property_loss_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="reason_of_fire">Reason of Fire (आगीचे कारण) <span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="reason_of_fire">Reason of Fire (आगीचे कारण)</label>
                                 <select name="reason_of_fire" id="reason_of_fire" class="form-control">
                                     <option value="">--Select Reason of Fire--</option>
                                     <option value="Natural" @if($vardi_details->reason_of_fire == 'Natural') selected @endif>Natural (नैसर्गिक)</option>

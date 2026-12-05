@@ -243,7 +243,7 @@
                                     name="first_vehicle_departing_date_time" type="datetime-local" min="1900-01-01T00:00" max="2099-12-31T23:59">
                                 <span class="text-danger error-text first_vehicle_departing_date_time_err"></span>
                             </div>
-                            <div class="col-md-4">
+                            {{-- <div class="col-md-4">
                                 <label class="col-form-label" for="distance">Distance from the main fire
                                     station/substation of the incident site (approximate) / ( घटना स्थळाचे मुख्य
                                     अग्निशमक / उपकेंद्रापासून अंतर (अंदाजे) ) <span
@@ -251,7 +251,7 @@
                                 <input class="form-control" id="distance" name="distance" type="number"
                                     placeholder="Distance Of Incident Site From Fire Station In KM">
                                 <span class="text-danger error-text distance_err"></span>
-                            </div>
+                            </div> --}}
                             <div class="col-md-4">
                                 <label class="col-form-label" for="vardi_km">Total Distance Covered in Km / ( कि.मी ) <span
                                         class="text-danger">*</span></label>
@@ -310,7 +310,7 @@
                                 <span class="text-danger error-text vardi_approximate_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="reason_of_fire">Reason of Fire (आगीचे कारण) <span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="reason_of_fire">Reason of Fire (आगीचे कारण)</label>
                                 <select name="reason_of_fire" id="reason_of_fire" class="form-control">
                                     <option value="">--Select Reason of Fire--</option>
                                     <option value="Natural">Natural (नैसर्गिक)</option>
@@ -330,7 +330,7 @@
                         <div class="mb-3 row">
                             <div class="col-md-4">
                                 <label class="col-form-label" for="direct_financial_loss">Direct financial loss
-                                    (प्रत्यक्ष वित्तहानी ) <span class="text-danger">*</span></label>
+                                    (प्रत्यक्ष वित्तहानी )</label>
                                 {{-- <input class="form-control" id="property_description" name="property_description" type="text" placeholder="Enter Property Description Of The Fire Location"> --}}
                                 <input class="form-control" name="direct_financial_loss" id="direct_financial_loss"
                                     placeholder="Enter Direct Financial Loss">
@@ -338,7 +338,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="financial_loss_saved">Salvage
-                                    (वाचविलेली वित्तहानी ) <span class="text-danger">*</span></label>
+                                    (वाचविलेली वित्तहानी )</label>
                                 {{-- <input class="form-control" id="property_description" name="property_description" type="text" placeholder="Enter Property Description Of The Fire Location"> --}}
                                 <input class="form-control" name="financial_loss_saved" id="financial_loss_saved"
                                     placeholder="Enter Financial Loss Saved">
@@ -346,8 +346,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="structural_damage_to_build">Structural damage to
-                                    the building (इमारतीतील वास्तूचे नुकसान ) <span
-                                        class="text-danger">*</span></label>
+                                    the building (इमारतीतील वास्तूचे नुकसान )</label>
                                 {{-- <input class="form-control" id="property_description" name="property_description" type="text" placeholder="Enter Property Description Of The Fire Location"> --}}
                                 <input class="form-control" name="structural_damage_to_build"
                                     id="structural_damage_to_build"
@@ -507,7 +506,7 @@
                                 <span class="text-danger error-text vardi_total_distance_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="vardi_pump_run">Pumping Hours ( किती तास पंप चालविला ? )<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="vardi_pump_run">Pumping Hours ( किती तास पंप चालविला ? )</label>
                                 <input class="form-control" id="vardi_pump_run" name="vardi_pump_run" type="text"
                                     placeholder="Vardi's How many hours did the pump run?">
                                 <span class="text-danger error-text vardi_pump_run_err"></span>
@@ -2135,12 +2134,7 @@
         'time_of_arrival_at_the_scene',
         'distance', 'vardi_km',
         'vardi_construction', 'vardi_insurance',
-        'vardi_uniform_type', 'vardi_approximate', 'reason_of_fire',
-
-        // Financial
-        'direct_financial_loss',
-        'financial_loss_saved',
-        'structural_damage_to_build',
+        'vardi_uniform_type', 'vardi_approximate',
 
         // Details
         'property_description',
@@ -2153,7 +2147,6 @@
         'vardi_leaving_time',
         'vardi_return_time',
         'vardi_total_distance',
-        'vardi_pump_run',
         'vardi_officer_name',
         'vardi_employee_name',
 

@@ -118,7 +118,7 @@
                 <p style="text-align: left;">कॉलचा प्रकार : {{ $vardiAhavalData->space_loss ?? 'अस्सल' }}</p>
             </div>
             <div class="col-md-6">
-                <p style="text-align: right;">घटनास्थळी असलेल्या कर्मचाऱ्यांचे नाव: - {{ !empty(trim($vardiAhavalData->officer_name_present_at_last_moment ?? '')) ? $vardiAhavalData->officer_name_present_at_last_moment : '-' }}</p>
+                <p style="text-align: right;">घटनास्थळी सोडलेल्या अधिकाऱ्याचे नाव: - {{ !empty(trim($vardiAhavalData->officer_name_present_at_last_moment ?? '')) ? $vardiAhavalData->officer_name_present_at_last_moment : '-' }}</p>
             </div>         
         </div>
 
@@ -135,7 +135,7 @@
                 <td>:- {{$vardiAhavalData->vardi_contact_no}}</td>
             </tr>
             <tr>
-                <th>वर्दीचे ठिकाण</th>
+                <th>घटनास्थळाचा पत्ता / वर्दीचे ठिकाण</th>
                 <td>:- {{$vardiAhavalData->vardi_place}}</td>
             </tr>
             @if(!empty($vardiAhavalData->vardi_business))
@@ -166,7 +166,7 @@
                 </td>
             </tr>
             <tr>
-                <th>वर्दीवर प्रथम रवाना झालेल्या गाडीची वेळ</th>
+                <th>वर्दीवर पहिले वाहन सोडल्याची वेळ</th>
                 <td>:- 
                     @php
                         $firstVehicleTime = !empty($vardiAhavalData->first_vehicle_departing_date_time) ? $vardiAhavalData->first_vehicle_departing_date_time : (!empty($actionTakenData->vehicle_departure_time) ? $actionTakenData->vehicle_departure_time : null);
@@ -195,14 +195,14 @@
                     @endif
                 </td>
             </tr>
-            <tr>
+            {{-- <tr>
                 <th>अग्निशमन केंद्रापासून घटनास्थळाचे अंतर</th>
                 <td>:- {{ $vardiAhavalData->distance ?? ($vardiAhavalData->vardi_km ?? ($actionTakenData->total_distance ?? '-')) }} कि.मी </td>
-            </tr>
+            </tr> --}}
         </table>
 
         <hr>
-        <h4 class="text-center">२. वर्दीची सविस्तर माहिती</h4>
+        <h4 class="text-center">२. घटनेची सविस्तर माहिती</h4>
 
         <table class="vardi">
             <tr>
@@ -316,7 +316,7 @@
                 </td>
             </tr>
             <tr>
-                <th>अखेरच्या क्षणी घटनास्थळी असलेल्या अधिकाऱ्यांचे नाव</th>
+                <th>घटनास्थळी सोडलेल्या अधिकाऱ्याचे नाव</th>
                 <td>:- 
                     @php
                         $officerName = $vardiAhavalData->officer_name_present_at_last_moment ?? '';
@@ -327,6 +327,12 @@
                     {{ $officerName }}
                 </td>
             </tr>
+            @if(!empty($vardiAhavalData->vardi_officer_name))
+            <tr>
+                <th>अधिकारी - हुद्दा / नाव</th>
+                <td>:- {{ $vardiAhavalData->vardi_officer_name }}</td>
+            </tr>
+            @endif
             @if(!empty($vardiAhavalData->vardi_employee_name))
             <tr>
                 <th>कर्मचारी - हुद्दा / नाव</th>
@@ -383,17 +389,17 @@
             </tr>
             @endif
             <tr>
-                <th>एकुण काम केलेली वेळ</th>
+                <th>घटनास्थळी एकूण काम केलेली वेळ</th>
                 <td>:- {{ $vardiAhavalData->total_time ?? '-' }}</td>
             </tr>
-            <tr>
+            {{-- <tr>
                 <th>तास / मिनिटे</th>
                 <td>:- {{ $vardiAhavalData->total_hour ?? '-' }}</td>
-            </tr>
-            @if(!empty($vardiAhavalData->vardi_total_distance) || !empty($actionTakenData->total_distance))
+            </tr> --}}
+            @if(!empty($vardiAhavalData->vardi_total_distance) || !empty($vardiAhavalData->vardi_km) || !empty($actionTakenData->total_distance))
             <tr>
                 <th>एकूण अंतर</th>
-                <td>:- {{ $vardiAhavalData->vardi_total_distance ?? $actionTakenData->total_distance }} कि.मी</td>
+                <td>:- {{ $vardiAhavalData->vardi_total_distance ?? ($vardiAhavalData->vardi_km ?? $actionTakenData->total_distance) }} कि.मी</td>
             </tr>
             @endif
             @if(!empty($vardiAhavalData->vardi_pump_run) || !empty($actionTakenData->pumping_hours))
@@ -402,7 +408,7 @@
                 <td>:- {{ $vardiAhavalData->vardi_pump_run ?? $actionTakenData->pumping_hours }} तास</td>
             </tr>
             @endif
-            <tr>
+            {{-- <tr>
                 <th>पनवेल महानगरपालिकेच्या हद्दीत आहे का ?</th>
                 <td>:- 
                     @if($vardiAhavalData->is_in_panvel == "No")
@@ -411,13 +417,13 @@
                         होय
                     @endif
                 </td>
-            </tr>
+            </tr> --}}
         </table>
 
         <hr>
         <h4 class="text-center">३.आगीमधून विमोचन व वाचवलेल्या व्यक्ती</h4>
 
-        <div class="row rescuetable">
+        {{-- <div class="row rescuetable">
             <div class="col-md-6">
                <table>
                     <caption class="text-center" style="padding:10px"><b>अग्निशमन विभागा व्यतिरिक्त केलेले विमोचन कार्य</b></caption>
@@ -542,16 +548,14 @@
 
             </div>
             
-        </div>
+        </div> --}}
 
-        @if(!empty($vardiAhavalData->rescue_operation_description))
         <table class="vardi" style="margin-top: 10px;">
             <tr>
-                <th>बचावकार्याचे वर्णन</th>
-                <td>:- {{ $vardiAhavalData->rescue_operation_description }}</td>
+                <th style="width: 45%;">अग्निशमन विभागामार्फत झालेल्या बचावकार्याने सुटका करण्यात आलेले व्यक्ती - पुरुष / स्त्री (बचावकार्याचे वर्णन)</th>
+                <td>:- {{ !empty($vardiAhavalData->rescue_operation_description) ? $vardiAhavalData->rescue_operation_description : '-' }}</td>
             </tr>
         </table>
-        @endif
 
         <hr>
         <h4 class="text-center">४. जखमीबाबतची माहिती </h4>
@@ -617,8 +621,8 @@
                         <th>महिलांचे नाव</th>
                     </tr>
                     @php
-                        $male_rescue_details_array = $male_rescue_details[6] ?? [];
-                        $woman_rescue_details_array = $woman_rescue_details[6] ?? [];
+                        $male_rescue_details_array = $male_rescue_details[5] ?? [];
+                        $woman_rescue_details_array = $woman_rescue_details[5] ?? [];
                         $maxRows = max(count($male_rescue_details_array), count($woman_rescue_details_array));
                     @endphp
                     @for ($i = 0; $i < $maxRows; $i++)
@@ -759,7 +763,7 @@
             </div>            
         </div>
 
-        <p style="text-align: left">अशाप्रकारे विझविली :- {{$actionTakenData->number_of_vehicle}} , @foreach($additionalHelpDetails as $no) {{ $no->vehicle_number }}, @endforeach या  वाहनाच्या होजरीलच्या सहाय्याने आग पूर्णपणे  विझवली .</p>
+        <p style="text-align: left">अशाप्रकारे विझविली :- {{ optional($actionTakenData)->number_of_vehicle ?? '-' }} , @foreach($additionalHelpDetails as $no) {{ $no->vehicle_number }}, @endforeach या  वाहनाच्या होजरीलच्या सहाय्याने आग पूर्णपणे  विझवली .</p>
         <p style="text-align: left">सदर घटनेची नोंद अग्निशमन केंद्र, पनवेल महानगरपालिका येथील घटनापुस्तक क्रमांक {{$vardiAhavalData->book_no}} मध्ये पुष्ठ क्र . {{$vardiAhavalData->page_no}} वर घेतलेली आहे . </p>
         <p style="text-align: left">सदरचा  नमुना(फॉरमॅट) हा स्टेट फायर एडवाइजरी काउंसिल यांनी दिलेल्या मार्गदर्शन तत्वावरून आहे .</p>
         <ul style="list-style-type:none; text-align:right; padding-top:8rem;">
