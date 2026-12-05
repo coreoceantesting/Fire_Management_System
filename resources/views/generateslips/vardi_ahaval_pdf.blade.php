@@ -544,6 +544,15 @@
             
         </div>
 
+        @if(!empty($vardiAhavalData->rescue_operation_description))
+        <table class="vardi" style="margin-top: 10px;">
+            <tr>
+                <th>बचावकार्याचे वर्णन</th>
+                <td>:- {{ $vardiAhavalData->rescue_operation_description }}</td>
+            </tr>
+        </table>
+        @endif
+
         <hr>
         <h4 class="text-center">४. जखमीबाबतची माहिती </h4>
         <div class="row rescuetable">

@@ -370,6 +370,7 @@ class OccuranceBookController extends Controller
         try {
             $rules = [
                 'space_loss' => 'required',
+                'rescue_operation_description' => 'nullable|string',
             ];
 
             if ($request->input('space_loss') !== 'बोगस') {
@@ -491,6 +492,7 @@ class OccuranceBookController extends Controller
                 'woman_two' => $request->input('woman_two'),
                 'male_three' => $request->input('male_three'),
                 'woman_three' => $request->input('woman_three'),
+                'rescue_operation_description' => $request->input('rescue_operation_description'),
                 'deceased_male' => $request->input('deceased_male'),
                 'deceased_woman' => $request->input('deceased_woman'),
                 'wounded_male' => $request->input('wounded_male'),
@@ -833,6 +835,7 @@ class OccuranceBookController extends Controller
         try {
             $rules = [
                 'space_loss' => 'required',
+                'rescue_operation_description' => 'nullable|string',
             ];
 
             if ($request->input('space_loss') !== 'बोगस') {
@@ -937,6 +940,7 @@ class OccuranceBookController extends Controller
                 'woman_two' => $request->input('woman_two'),
                 'male_three' => $request->input('male_three'),
                 'woman_three' => $request->input('woman_three'),
+                'rescue_operation_description' => $request->input('rescue_operation_description'),
                 'deceased_male' => $request->input('deceased_male'),
                 'deceased_woman' => $request->input('deceased_woman'),
                 'wounded_male' => $request->input('wounded_male'),

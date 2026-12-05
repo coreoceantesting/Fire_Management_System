@@ -385,6 +385,14 @@
                         </div>
                         <div id="additional-fields-three"></div>
 
+                        <div class="mb-3 row">
+                            <div class="col-md-12">
+                                <label class="col-form-label" for="rescue_operation_description">Rescue Operation Description (बचावकार्याचे वर्णन)</label>
+                                <textarea class="form-control" id="rescue_operation_description" name="rescue_operation_description" rows="3" placeholder="Enter Rescue Operation Description">{{ $vardi_details->rescue_operation_description ?? '' }}</textarea>
+                                <span class="text-danger error-text rescue_operation_description_err"></span>
+                            </div>
+                        </div>
+
                     </div>
 
                     <hr>

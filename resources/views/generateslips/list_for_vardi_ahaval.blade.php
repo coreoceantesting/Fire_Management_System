@@ -163,25 +163,25 @@
 
                         <div class="mb-3 row">
                               <div class="col-md-4">
-                                <label class="col-form-label" for="space_loss">Type of Vardi's call ( कॉलचा प्रकार
+                                <label class="col-form-label" for="space_loss">Vardi's Type / Call Type ( कॉलचा प्रकार
                                     )</label>
                                 {{-- <input class="form-control" id="space_loss" name="space_loss" type="text" placeholder="Enter Estimated Space Loss"> --}}
                                 <select name="space_loss" id="space_loss" class="form-control">
-                                    <option value="">--Select Type Of Vardi's Call--</option>
+                                    <option value="">--Select Vardi's Type / Call Type--</option>
                                     <option value="अस्सल">अस्सल</option>
                                     <option value="बोगस">बोगस</option>
                                 </select>
                                 <span class="text-danger error-text space_loss_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="vardi_name">Name of Vardi Issuer ( वर्दी
+                                <label class="col-form-label" for="vardi_name">Caller Name ( वर्दी
                                     देण्याऱ्याचे नाव ) <span class="text-danger">*</span></label>
                                 <input class="form-control" id="vardi_name" name="vardi_name" type="text"
                                     placeholder="Enter Name of Vardi Issuer">
                                 <span class="text-danger error-text vardi_name_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="vardi_contact_no">Vardi Issuer's Contact No (
+                                <label class="col-form-label" for="vardi_contact_no">Caller Contact No (
                                     दुरध्वनी क्रमांक ) <span class="text-danger">*</span></label>
                                 <input class="form-control" id="vardi_contact_no" name="vardi_contact_no"
                                     type="text" placeholder="Enter Vardi Issuer's No" maxlength="10"
@@ -209,7 +209,7 @@
                                 <span class="text-danger error-text vaparkarta_name_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="owner_name">Vardi's Owner's Name ( मालकाचे नाव )</label>
+                                <label class="col-form-label" for="owner_name"> Owner's Name ( मालकाचे नाव )</label>
                                 <input class="form-control" id="owner_name" name="owner_name" type="text"
                                     placeholder="Enter vardi's Owner Name">
                                 <span class="text-danger error-text owner_name_err"></span>
@@ -223,7 +223,7 @@
                             </div> --}}
 
                              <div class="col-md-4">
-                                <label class="col-form-label" for="vardi_time">Vardi's Uniform Time ( वर्दीची वेळ ) <span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="vardi_time">Call Receiving Time ( वर्दीची वेळ ) <span class="text-danger">*</span></label>
                                 <input class="form-control" id="vardi_time" name="vardi_time" type="datetime-local" min="1900-01-01T00:00" max="2099-12-31T23:59">
                                 <span class="text-danger error-text vardi_time_err"></span>
                             </div>
@@ -237,8 +237,7 @@
                                 <span class="text-danger error-text time_of_arrival_at_the_scene_err"></span>
                             </div> --}}
                             <div class="col-md-4">
-                                <label class="col-form-label" for="first_vehicle_departing_date_time">Vardi's Time of first
-                                    vehicle release on uniform (वर्दीवर पहिले वाहन सोडल्याची वेळ)<span
+                                <label class="col-form-label" for="first_vehicle_departing_date_time">Vehicle Departure Date & Time (वर्दीवर पहिले वाहन सोडल्याची वेळ)<span
                                         class="text-danger">*</span></label>
                                 <input class="form-control" id="first_vehicle_departing_date_time"
                                     name="first_vehicle_departing_date_time" type="datetime-local" min="1900-01-01T00:00" max="2099-12-31T23:59">
@@ -254,7 +253,7 @@
                                 <span class="text-danger error-text distance_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="vardi_km">Vardi's K.m / ( कि.मी ) <span
+                                <label class="col-form-label" for="vardi_km">Total Distance Covered in Km / ( कि.मी ) <span
                                         class="text-danger">*</span></label>
                                 <input class="form-control" id="vardi_km" name="vardi_km" type="text"
                                     placeholder="Enter Vardi km">
@@ -338,7 +337,7 @@
                                 <span class="text-danger error-text direct_financial_loss_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="financial_loss_saved">Financial loss saved
+                                <label class="col-form-label" for="financial_loss_saved">Salvage
                                     (वाचविलेली वित्तहानी ) <span class="text-danger">*</span></label>
                                 {{-- <input class="form-control" id="property_description" name="property_description" type="text" placeholder="Enter Property Description Of The Fire Location"> --}}
                                 <input class="form-control" name="financial_loss_saved" id="financial_loss_saved"
@@ -360,7 +359,7 @@
                     <hr>
                     {{-- Vardi Details( वर्दीची सविस्तर माहिती  )  --}}
                     <header class="card-header">
-                        <h4 class="card-title text-center"><b>Vardi Details( वर्दीची सविस्तर माहिती )</b></h4>
+                        <h4 class="card-title text-center"><b>Incident Details( घटनेची सविस्तर माहिती )</b></h4>
                     </header>
 
                     <div class="card-body py-2">
@@ -413,8 +412,7 @@
                                 <span class="text-danger error-text possible_cause_of_fire_err"></span>
                             </div> --}}
                             <div class="col-md-4">
-                                <label class="col-form-label" for="time_of_departure_from_scene"> Date and time the vehicle
-                                    was left at the scene (घटनास्थळी वाहन सोडलेली दिनांक व वेळ)<span
+                                <label class="col-form-label" for="time_of_departure_from_scene">Departure Date & Time(घटनास्थळी वाहन सोडलेली दिनांक व वेळ)<span
                                         class="text-danger">*</span>
                                 </label>
                                 <input class="form-control" type="datetime-local" name="time_of_departure_from_scene"
@@ -428,15 +426,15 @@
                                     id="total_time" placeholder="Enter Total Time">
                                 <span class="text-danger error-text total_time_err"></span>
                             </div>
-                            <div class="col-md-4">
+                            {{-- <div class="col-md-4">
                                 <label class="col-form-label" for="total_hour">hours minutes ( तास मिनिटे
                                     )</label>
                                 <input class="form-control" id="total_hour" name="total_hour"
                                     type="text" placeholder="Enter hours minute">
                                 <span class="text-danger error-text total_hour_err"></span>
-                            </div>
+                            </div> --}}
                             <div class="col-md-4">
-                                <label class="col-form-label" for="officer_name_present_at_last_moment">Vardi's Name of the officer left at
+                                <label class="col-form-label" for="officer_name_present_at_last_moment"> Name of the officer left at
                                     the scene ( घटनास्थळी सोडलेल्या अधिकाऱ्याचे नाव ) <span
                                         class="text-danger">*</span></label>
                                 <input class="form-control" id="officer_name_present_at_last_moment" name="officer_name_present_at_last_moment" type="text"
@@ -482,37 +480,34 @@
                                 <span class="text-danger error-text total_hour_err"></span>
                             </div> --}}
                             <div class="col-md-4">
-                                <label class="col-form-label" for="time_of_arrival_at_the_scene">Vardi's Time to reach the scene ( घटना
+                                <label class="col-form-label" for="time_of_arrival_at_the_scene">Arrival Time ( घटना
                                     स्थळी पोहोचण्याची वेळ ) <span class="text-danger">*</span></label>
                                 <input class="form-control" id="time_of_arrival_at_the_scene" name="time_of_arrival_at_the_scene"
                                     type="datetime-local" min="1900-01-01T00:00" max="2099-12-31T23:59">
                                 <span class="text-danger error-text time_of_arrival_at_the_scene_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="vardi_leaving_time">Vardi's Time of leaving the
-                                    scene ( घटनास्थळ सोडल्याची वेळ )<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="vardi_leaving_time">Time at departure from that scene ( घटनास्थळ सोडल्याची वेळ )<span class="text-danger">*</span></label>
                                 <input class="form-control" id="vardi_leaving_time" name="vardi_leaving_time"
                                     type="datetime-local" min="1900-01-01T00:00" max="2099-12-31T23:59">
                                 <span class="text-danger error-text vardi_leaving_time_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="vardi_return_time">Vardi's Time of return to the
-                                    fire station from the scene ( घटनास्थळ वरून फायर स्टेशनला परत आल्याची वेळ )<span
+                                <label class="col-form-label" for="vardi_return_time">Time of arrival at the fire station ( घटनास्थळ वरून फायर स्टेशनला परत आल्याची वेळ )<span
                                         class="text-danger">*</span></label>
                                 <input class="form-control" id="vardi_return_time" name="vardi_return_time"
                                     type="datetime-local" min="1900-01-01T00:00" max="2099-12-31T23:59">
                                 <span class="text-danger error-text vardi_return_time_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="vardi_total_distance">Vardi's total distance ( एकूण
+                                <label class="col-form-label" for="vardi_total_distance">Total distance covered ( एकूण
                                     अंतर )<span class="text-danger">*</span></label>
                                 <input class="form-control" id="vardi_total_distance" name="vardi_total_distance"
                                     type="text" placeholder="Enter Vardi's total distance">
                                 <span class="text-danger error-text vardi_total_distance_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="vardi_pump_run">Vardi's How many hours did the pump
-                                    run? ( किती तास पंप चालविला ? )<span class="text-danger">*</span></label>
+                                <label class="col-form-label" for="vardi_pump_run">Pumping Hours ( किती तास पंप चालविला ? )<span class="text-danger">*</span></label>
                                 <input class="form-control" id="vardi_pump_run" name="vardi_pump_run" type="text"
                                     placeholder="Vardi's How many hours did the pump run?">
                                 <span class="text-danger error-text vardi_pump_run_err"></span>
@@ -560,7 +555,7 @@
 
                         <div class="card-body py-2">
 
-                            <div class="mb-3 row">
+                            {{-- <div class="mb-3 row">
                                 <h4 class="card-title text-center">Rescue Work Done By Other Than Fire Department
                                     (अग्निशमन दलाचा मदतीशिवाय सुटका केलेल्या व्यक्ती - पुरुष / स्त्री)</h4>
                                 <hr>
@@ -656,14 +651,17 @@
                                         id="add-field-two">Add</button>
                                 </div>
                             </div>
-                            <div id="additional-fields-two"></div>
+                            <div id="additional-fields-two"></div> --}}
 
                             <div class="mb-3 row">
-                                <h4 class="card-title text-center">A Rescue Vehicle Was Used By The Fire Department For
-                                    Rescue Operations (अग्निशमन दलाने अग्निशमन दलाकडे वाहनाच्या / साधन सामुग्रीच्या
-                                    मदतीने सुटका करण्यात आलेले व्यक्ती - पुरुष / स्त्री)</h4>
+                                <h4 class="card-title text-center">A Rescue Operation Performed By The Fire Department (अग्निशमन विभागामार्फत झालेल्या बचावकार्याने सुटका करण्यात आलेले व्यक्ती - पुरुष / स्त्री)</h4>
                                 <hr>
-                                <div class="col-md-4">
+                                <div class="col-md-12">
+                                    <label class="col-form-label" for="rescue_operation_description">Rescue Operation Description (बचावकार्याचे वर्णन)</label>
+                                    <textarea class="form-control" id="rescue_operation_description" name="rescue_operation_description" rows="3" placeholder="Enter Rescue Operation Description"></textarea>
+                                    <span class="text-danger error-text rescue_operation_description_err"></span>
+                                </div>
+                                {{-- <div class="col-md-4">
                                     <label class="col-form-label" for="male_three">Male Number (पुरुष संख्या) <span
                                             class="text-danger">*</span></label>
                                     <input class="form-control" id="male_three" name="male_three" type="number"
@@ -676,10 +674,10 @@
                                     <input class="form-control" id="woman_three" name="woman_three" type="number"
                                         placeholder="Enter Woman Numbers">
                                     <span class="text-danger error-text woman_three_err"></span>
-                                </div>
+                                </div> --}}
                             </div>
-                            <div class="mb-3 row">
-                                <div class="col-md-3">
+                            {{-- <div class="mb-3 row">
+                                  <div class="col-md-3">
                                     <label class="col-form-label" for="male_name_three">Male Name</label>
                                     <input class="form-control" id="male_name_three" name="male_name_three[]"
                                         placeholder="Enter Name" type="text" multiple>
@@ -706,7 +704,7 @@
                                         id="add-field-three">Add</button>
                                 </div>
                             </div>
-                            <div id="additional-fields-three"></div>
+                            <div id="additional-fields-three"></div> --}}
 
                         </div>
 
@@ -720,7 +718,7 @@
                         <div class="card-body py-2">
 
                             <div class="mb-3 row">
-                                <h4 class="card-title text-center">Deceased (मयत)</h4>
+                                <h4 class="card-title text-center">Fatal (मयत)</h4>
                                 <hr>
                                 <div class="col-md-4">
                                     <label class="col-form-label" for="deceased_male">Male Number (पुरुष संख्या )
@@ -871,10 +869,10 @@
                         <hr>
                         <div class="mb-3 row">
                             <div class="col-md-4">
-                                <label class="col-form-label" for="book_no">Book No( घटना पुस्तक क्रं ) <span
+                                <label class="col-form-label" for="book_no">Occurance Book No( घटना पुस्तक क्रं ) <span
                                         class="text-danger">*</span></label>
                                 <input class="form-control" id="book_no" name="book_no" type="number"
-                                    placeholder="Enter Book No">
+                                    placeholder="Enter Occurance Book No">
                                 <span class="text-danger error-text book_no_err"></span>
                             </div>
                             <div class="col-md-4">
