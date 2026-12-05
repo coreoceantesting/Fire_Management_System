@@ -544,7 +544,7 @@
                             </div> --}}
 
                         </div>
-
+{{-- empty --}}
                         <hr>
                         {{-- Rescuers And Rescuers From Fire( आगीमधुन विमोचन व वाचवलेल्या व्यक्ती )  --}}
                         <header class="card-header">
