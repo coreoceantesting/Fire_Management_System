@@ -284,11 +284,11 @@
                                 <span class="text-danger error-text vardi_insurance_err"></span>
                             </div>
                             <div class="col-md-4">
-                                <label class="col-form-label" for="vardi_uniform_type">Vardi's uniform type / ( वर्दी
+                                <label class="col-form-label" for="vardi_uniform_type">Vardi's  type / ( वर्दी
                                     प्रकार ) <span class="text-danger">*</span></label>
                                 {{-- <input class="form-control" id="distance" name="distance" type="number" placeholder="Distance Of Incident Site From Fire Station In KM"> --}}
                                 <select name="vardi_uniform_type" id="vardi_uniform_type" class="form-control">
-                                    <option value="">--Select Vardi's Uniform Type--</option>
+                                    <option value="">--Select Vardi's  Type--</option>
                                     <option value="आग">आग</option>
                                     <option value="विमोचन">विमोचन</option>
                                     <option value="वृक्ष">वृक्ष</option>
