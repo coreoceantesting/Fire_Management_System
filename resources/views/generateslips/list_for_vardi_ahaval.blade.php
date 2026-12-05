@@ -548,8 +548,7 @@
                         <hr>
                         {{-- Rescuers And Rescuers From Fire( आगीमधुन विमोचन व वाचवलेल्या व्यक्ती )  --}}
                         <header class="card-header">
-                            <h4 class="card-title text-center"><b>Rescuers Done By Other Department/NGO/Person( आगीमधुन
-                                    विमोचन व वाचवलेल्या व्यक्ती )</b></h4>
+                            <h4 class="card-title text-center"><b>A Rescue Operation Performed By The Fire Department (अग्निशमन विभागामार्फत झालेल्या बचावकार्य)</b></h4>
                         </header>
 
                         <div class="card-body py-2">
@@ -653,7 +652,7 @@
                             <div id="additional-fields-two"></div> --}}
 
                             <div class="mb-3 row">
-                                <h4 class="card-title text-center">A Rescue Operation Performed By The Fire Department (अग्निशमन विभागामार्फत झालेल्या बचावकार्याने सुटका करण्यात आलेले व्यक्ती - पुरुष / स्त्री)</h4>
+                                <h4 class="card-title text-center"> सुटका करण्यात आलेले व्यक्ती - पुरुष / स्त्री</h4>
                                 <hr>
                                 <div class="col-md-12">
                                     <label class="col-form-label" for="rescue_operation_description">Rescue Operation Description (बचावकार्याचे वर्णन)</label>
