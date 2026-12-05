@@ -28,7 +28,8 @@ class GenerateSlipsRequest extends FormRequest
             'incident_location' => 'required',
             'landmark' => 'required',
             'incident_reason' => 'required',
-            'fire_station' => 'required'
+            'fire_station' => 'required',
+            'slip_generator_name' => 'required|string|max:255',
         ];
     }
 }

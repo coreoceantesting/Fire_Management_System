@@ -62,6 +62,11 @@
                                     </select>
                                     <span class="text-danger error-text fire_station_err"></span>
                                 </div>
+                                <div class="col-md-4">
+                                    <label class="col-form-label" for="slip_generator_name">Slip Generator Name (स्लिप जनरेट करणाऱ्याचे नाव) <span class="text-danger">*</span></label>
+                                    <input class="form-control" id="slip_generator_name" name="slip_generator_name" type="text" placeholder="Enter Slip Generator Name">
+                                    <span class="text-danger error-text slip_generator_name_err"></span>
+                                </div>
                             </div>
 
                         </div>
@@ -177,6 +182,7 @@
                                         <th>Caller Name</th>
                                         <th>Caller Mobile Number</th>
                                         <th>Date</th>
+                                        <th>Slip Generator Name</th>
                                         <th>Slip Status</th>
                                         <th>Action</th>
                                     </tr>
@@ -188,6 +194,7 @@
                                             <td>{{ $list->caller_name }}</td>
                                             <td>{{ $list->caller_mobile_no }}</td>
                                             <td>{{ $list->slip_date }}</td>
+                                            <td>{{ $list->slip_generator_name ?? '-' }}</td>
                                             <td>{{ $list->slip_status }}</td>
                                             <td>
                                                 @can('actionpermissions.download_generate_slip')

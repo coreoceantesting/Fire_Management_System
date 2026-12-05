@@ -42,6 +42,7 @@ class GenerateSlipsController extends Controller
             $data['fire_station'] = $input['fire_station'];
             $data['land_mark'] = $input['landmark'];
             $data['incident_reason'] = $input['incident_reason'];
+            $data['slip_generator_name'] = $input['slip_generator_name'];
             $data['pdf_name'] = $pdfFileName;
             $data['created_by'] = Auth::user()->id;
             $data['created_at'] = date('Y-m-d H:i:s');
@@ -85,7 +86,7 @@ class GenerateSlipsController extends Controller
                 'fire_station' => $input['fire_station'],
                 'land_mark' => $input['landmark'],
                 'incident_reason' => $input['incident_reason'],
-                'generated_by' => Auth::user()->name,
+                'generated_by' => $input['slip_generator_name'],
             ]);
 
             $pdf->WriteHTML($pdfView->render());
