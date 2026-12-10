@@ -175,6 +175,29 @@
                 </li>
 
                 <li class="nav-item">
+                    <a class="nav-link menu-link" href="#menuCombineReport" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menuCombineReport">
+                        <i class="ri-file-copy-2-line"></i>
+                        <span data-key="t-combine-report">Combine Report</span>
+                    </a>
+                    <div class="collapse menu-dropdown" id="menuCombineReport">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a href="{{ route('combine_report.index', ['type' => 'slip_occurance_vardi']) }}" class="nav-link" data-key="t-horizontal">Slip + Occurance + Vardi Ahaval</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('combine_report.index', ['type' => 'slip_vardi']) }}" class="nav-link" data-key="t-horizontal">Slip + Vardi Ahaval</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('combine_report.index', ['type' => 'occurance_vardi']) }}" class="nav-link" data-key="t-horizontal">Occurance + Vardi Ahaval</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('combine_report.index', ['type' => 'individual_all_3']) }}" class="nav-link" data-key="t-horizontal">Individual All 3</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="nav-item">
                     <a class="nav-link menu-link" href="#menu6" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarLayouts">
                         <i class="ri-stock-fill"></i>
                         <span data-key="t-layouts">Equipment Management </span>

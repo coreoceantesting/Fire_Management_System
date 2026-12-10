@@ -116,6 +116,14 @@ Route::middleware(['auth','PreventBackHistory'])->group(function()
     Route::get('yearly-slips', [App\Http\Controllers\ReportController::class, 'yearly_list'])->name('yearly_list');
     Route::get('action-taken-slips', [App\Http\Controllers\ReportController::class, 'action_taken_list'])->name('action_taken_list');
 
+    // Combine Report
+    Route::get('combine-report/{type?}', [App\Http\Controllers\ReportController::class, 'combine_report'])->name('combine_report.index');
+    Route::get('combine-report-pdf/{slipId}/{type}', [App\Http\Controllers\ReportController::class, 'combine_report_pdf'])->name('combine_report.pdf');
+    Route::get('combine-report-slip-pdf/{slipId}', [App\Http\Controllers\ReportController::class, 'slip_pdf'])->name('combine_report.slip_pdf');
+    Route::get('combine-report-occurance-pdf/{slipId}', [App\Http\Controllers\ReportController::class, 'occurance_pdf'])->name('combine_report.occurance_pdf');
+    Route::get('combine-report-vardi-pdf/{slipId}', [App\Http\Controllers\ReportController::class, 'vardi_pdf'])->name('combine_report.vardi_pdf');
+    Route::get('combine-report-details/{slipId}', [App\Http\Controllers\ReportController::class, 'combine_report_details'])->name('combine_report.details');
+
     // filters
     Route::get('/filter', [App\Http\Controllers\FiltersController::class, 'filter'])->name('filter');
     Route::get('/new-generated-slips-filter', [App\Http\Controllers\FiltersController::class, 'new_generated_filter'])->name('new_generated_filter');

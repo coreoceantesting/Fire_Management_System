@@ -31,7 +31,8 @@
     display: flex;
 }
 
-#buttons-datatables_wrapper tbody button svg{
+#buttons-datatables_wrapper tbody button svg,
+#buttons-datatables_wrapper tbody a svg{
     height: 16px;
     width: 16px;
 }
@@ -54,4 +55,15 @@ label {
     font-weight: 500;
     margin-bottom: 0.5rem;
     margin-top: 1rem;
+}
+
+#menuCombineReport {
+    min-width: 16rem;
+}
+
+@media (min-width: 1024.1px) {
+    [data-layout="horizontal"] #sidebarMore .menu-dropdown.show {
+        display: block;
+        height: auto !important;
+    }
 }
