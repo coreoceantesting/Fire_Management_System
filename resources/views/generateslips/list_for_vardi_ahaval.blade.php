@@ -323,7 +323,7 @@
                     </div>
                     <hr>
                     <header class="card-header">
-                        <h4 class="card-title text-center"><b>Vardi's Information about financial losses(वित्तहानी
+                        <h4 class="card-title text-center"><b> Information about financial losses(वित्तहानी
                                 बाबतची माहिती)</b></h4>
                     </header>
                     <div class="card-body py-2">
