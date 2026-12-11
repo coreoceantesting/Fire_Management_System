@@ -672,7 +672,7 @@
                     tableHtml += '</tbody></table>';
 
                     // Table 3: Worker Details
-                    tableHtml += '<br><h3 class="text-center"> Worker Details (कामगार तपशील) </h3><br>';
+                    tableHtml += '<br><h3 class="text-center"> Staff Details (कर्मचारी तपशील) </h3><br>';
                     tableHtml += '<table class="table table-bordered">';
                     tableHtml += '<thead><tr>';
                     tableHtml += '<th scope="col">Staff Name (कर्मचारीच नाव)</th>';
