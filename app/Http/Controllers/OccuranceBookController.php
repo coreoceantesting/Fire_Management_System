@@ -67,7 +67,9 @@ class OccuranceBookController extends Controller
 
         $occuranceBookDetails = DB::table('occurance_book')->select('occurance_book_date', 'occurance_book_description', 'occurance_book_remark')->where('slip_id', $slipId)->first();
         $occuranceBookPhotos = DB::table('occurance_book_photos')->select('photo_path')->where('slip_id', $slipId)->get();
-        // dd($occuranceBookPhotos);
+        $vardiAhavalDetails = DB::table('vardi_ahaval_details')->where('slip_id', $slipId)->first();
+        $maleRescueDetails = DB::table('male_rescuers_details')->where('slip_id', $slipId)->get()->groupBy('type');
+        $womanRescueDetails = DB::table('women_rescuers_details')->where('slip_id', $slipId)->get()->groupBy('type');
 
         // Return a view or JSON response with slip details and additional data
         return response()->json([
@@ -76,7 +78,10 @@ class OccuranceBookController extends Controller
             'worker_details' => $workerDetails,
             'additional_help_details' => $additionalHelpDetails,
             'occurance_book_details' => $occuranceBookDetails,
-            'occuranceBookPhotos' => $occuranceBookPhotos
+            'occuranceBookPhotos' => $occuranceBookPhotos,
+            'vardi_ahaval_details' => $vardiAhavalDetails,
+            'male_rescue_details' => $maleRescueDetails,
+            'woman_rescue_details' => $womanRescueDetails,
         ]);
     }
 

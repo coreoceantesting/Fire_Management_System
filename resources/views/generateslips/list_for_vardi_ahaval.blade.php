@@ -1064,230 +1064,146 @@
     });
 </script>
 
-{{-- View Generated Slip  --}}
+{{-- View Vardi Ahaval Modal --}}
 <script>
     $(document).ready(function() {
-        // Event listener for "View Slip" button click
-        $('.view-element').on('click', function() {
+        function populateVardiModalField($container, name, value) {
+            var $el = $container.find('[name="' + name + '"]');
+            if (!$el.length) return;
+            $el.val(value !== null && value !== undefined ? value : '');
+        }
+
+        function buildReadonlyNameAgeRow(suffix, maleItem, womanItem) {
+            var $row = $('<div class="mb-3 row"></div>');
+            var mName = maleItem && maleItem.male_name ? maleItem.male_name : '';
+            var mAge = maleItem && maleItem.male_age !== null && maleItem.male_age !== undefined ? maleItem.male_age : '';
+            var wName = womanItem && womanItem.women_name ? womanItem.women_name : '';
+            var wAge = womanItem && womanItem.women_age !== null && womanItem.women_age !== undefined ? womanItem.women_age : '';
+
+            $row.append(
+                $('<div class="col-md-3"></div>').append(
+                    $('<input class="form-control" type="text">').attr('name', 'male_name_' + suffix + '[]').val(mName)
+                )
+            );
+            $row.append(
+                $('<div class="col-md-2"></div>').append(
+                    $('<input class="form-control" type="number">').attr('name', 'male_age_' + suffix + '[]').val(mAge)
+                )
+            );
+            $row.append(
+                $('<div class="col-md-3"></div>').append(
+                    $('<input class="form-control" type="text">').attr('name', 'women_name_' + suffix + '[]').val(wName)
+                )
+            );
+            $row.append(
+                $('<div class="col-md-2"></div>').append(
+                    $('<input class="form-control" type="number">').attr('name', 'women_age_' + suffix + '[]').val(wAge)
+                )
+            );
+            return $row;
+        }
+
+        function populateInjuredGroup($container, typeKey, suffix, maleGroups, womanGroups) {
+            var maleList = (maleGroups && maleGroups[typeKey]) ? maleGroups[typeKey] : [];
+            var womanList = (womanGroups && womanGroups[typeKey]) ? womanGroups[typeKey] : [];
+
+            var firstMale = maleList[0] || null;
+            var firstWoman = womanList[0] || null;
+
+            $container.find('[name="male_name_' + suffix + '[]"]').first().val(firstMale && firstMale.male_name ? firstMale.male_name : '');
+            $container.find('[name="male_age_' + suffix + '[]"]').first().val(firstMale && firstMale.male_age !== null && firstMale.male_age !== undefined ? firstMale.male_age : '');
+            $container.find('[name="women_name_' + suffix + '[]"]').first().val(firstWoman && firstWoman.women_name ? firstWoman.women_name : '');
+            $container.find('[name="women_age_' + suffix + '[]"]').first().val(firstWoman && firstWoman.women_age !== null && firstWoman.women_age !== undefined ? firstWoman.women_age : '');
+
+            var $extraContainer = $container.find('#additional-fields-' + suffix);
+            $extraContainer.empty();
+
+            var maxCount = Math.max(maleList.length, womanList.length);
+            for (var i = 1; i < maxCount; i++) {
+                $extraContainer.append(buildReadonlyNameAgeRow(suffix, maleList[i] || null, womanList[i] || null));
+            }
+        }
+
+        $('#buttons-datatables').on('click', '.view-element', function() {
             var slipId = $(this).data('id');
 
-            // Fetch slip details from the JSON endpoint
             $.ajax({
                 url: '/view-action-taken-slip/' + slipId,
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    // Generate HTML table with the predefined headers
-                    var tableHtml =
-                        '<h3 class="text-center"> Slip Details (स्लिप तपशील) </h3><br>';
-                    tableHtml += '<table class="table table-bordered">';
+                    $('#viewSlipModalLabel').text('Vardi Ahaval Report (वर्दी अहवाल)');
 
-                    // Use predefined headers
-                    tableHtml += '<thead><tr>';
-                    tableHtml += '<th scope="col">Slip Date (स्लिप तारीख)</th>';
-                    tableHtml += '<th scope="col">Caller Name (कॉलरचे नाव)</th>';
-                    tableHtml +=
-                        '<th scope="col">Caller Mobile Number (कॉलर मोबाईल नंबर)</th>';
-                    tableHtml += '<th scope="col">Incident Location (घटनेचे ठिकाण)</th>';
-                    tableHtml += '<th scope="col">LandMark (लँडमार्क)</th>';
-                    tableHtml += '<th scope="col">Incident Reason (घटनेचे कारण)</th>';
-                    tableHtml += '<th scope="col">Slip Status (स्लिप स्थिती)</th>';
-                    tableHtml += '</tr></thead>';
-
-                    // Create table body
-                    tableHtml += '<tbody>';
-                    tableHtml += '<tr>';
-                    tableHtml += '<th scope="row">' + data.slip_data.slip_date + '</th>';
-                    tableHtml += '<td>' + data.slip_data.caller_name + '</td>';
-                    tableHtml += '<td>' + data.slip_data.caller_mobile_no + '</td>';
-                    tableHtml += '<td>' + data.slip_data.incident_location_address +
-                    '</td>';
-                    tableHtml += '<td>' + data.slip_data.land_mark + '</td>';
-                    tableHtml += '<td>' + data.slip_data.incident_reason + '</td>';
-                    tableHtml += '<td>' + data.slip_data.slip_status + '</td>';
-                    tableHtml += '</tr>';
-                    tableHtml += '</tbody></table>';
-
-                    // Table 2: Slip Action Form Details
-                    tableHtml +=
-                        '<br><h3 class="text-center"> Slip Action Form Details (स्लिप अँक्शन फॉर्म तपशील) </h3><br>';
-                    tableHtml += '<table class="table table-bordered">';
-                    tableHtml += '<thead><tr>';
-                    // ... (headers here)
-                    tableHtml +=
-                    '<th scope="col">Call Date & Time (कॉल तारीख आणि वेळ)</th>';
-                    tableHtml += '<th scope="col">Name of the Centre (केंद्राचे नाव)</th>';
-                    tableHtml += '<th scope="col">Type of vehicle (वाहनाचा प्रकार)</th>';
-                    tableHtml += '<th scope="col">Vehicle No (वाहनाचा नंबर)</th>';
-                    tableHtml +=
-                        '<th scope="col">Vehicle Departure Date & Time (वाहन सुटण्याची तारीख आणि वेळ)</th>';
-                    tableHtml +=
-                        '<th scope="col">Arrival Time (पोहचल्याची तारीख आणि वेळ)</th>';
-                    tableHtml +=
-                        '<th scope="col">Time of departure from the scene (घटनास्तळावरुन निघाल्याची तारीख आणि वेळ)</th>';
-                    tableHtml +=
-                        '<th scope="col">Time of arrival at the centre (केंद्रामध्ये आल्याची वेळ)</th>';
-                    tableHtml += '<th scope="col">Total Distance In KM (एकूण अतंर)</th>';
-                    tableHtml += '<th scope="col">Pumping hours (पंपिंग तास)</th>';
-                    // ... (remaining headers here)
-                    tableHtml += '</tr></thead>';
-                    tableHtml += '<tbody>';
-                    // ... (slip_action_form_data here)
-                    tableHtml += '<tr>';
-                    tableHtml += '<td>' + data.slip_action_form_data.call_time + '</td>';
-                    tableHtml += '<td>' + data.slip_action_form_data.center_name + '</td>';
-                    tableHtml += '<td>' + data.slip_action_form_data.type_of_vehicle +
-                        '</td>';
-                    tableHtml += '<td>' + data.slip_action_form_data.number_of_vehicle +
-                        '</td>';
-                        // ... (remaining data here)
-                    tableHtml += '<td>' + data.slip_action_form_data
-                        .vehicle_departure_time + '</td>';
-                    tableHtml += '<td>' + data.slip_action_form_data.vehicle_arrival_time +
-                        '</td>';
-                    tableHtml += '<td>' + data.slip_action_form_data
-                        .vehicle_departure_from_scene_time + '</td>';
-                    tableHtml += '<td>' + data.slip_action_form_data
-                        .vehicle_arrival_at_center_time + '</td>';
-                    tableHtml += '<td>' + data.slip_action_form_data.total_distance +
-                        '</td>';
-                    tableHtml += '<td>' + data.slip_action_form_data.pumping_hours +
-                    '</td>';
-                    // ... (remaining data here)
-                    tableHtml += '</tr>';
-                    tableHtml += '</tbody></table>';
-
-                    // Table 3: Worker Details
-                    tableHtml +=
-                        '<br><h3 class="text-center"> Worker Details (कामगार तपशील) </h3><br>';
-                    tableHtml += '<table class="table table-bordered">';
-                    tableHtml += '<thead><tr>';
-                    tableHtml += '<th scope="col">Worker Name (कर्मचारीच नाव)</th>';
-                    tableHtml +=
-                        '<th scope="col">Worker Designation (कर्मचारीचं पदनाम)</th>';
-                    tableHtml += '</tr></thead>';
-                    tableHtml += '<tbody>';
-                    // Loop through worker details
-                    data.worker_details.forEach(function(worker) {
-                        tableHtml += '<tr>';
-                        tableHtml += '<td>' + worker.worker_name + '</td>';
-                        tableHtml += '<td>' + worker.designation_name + '</td>';
-                        tableHtml += '</tr>';
-                    });
-                    tableHtml += '</tbody></table>';
-
-                    // Table 4: Additional Help Details
-                    if (data.additional_help_details && data.additional_help_details
-                        .length > 0) {
-                        tableHtml +=
-                            '<br><h3 class="text-center"> Additional Help Details (अतिरिक्त मदत तपशील) </h3><br>';
-                        tableHtml += '<table class="table table-bordered">';
-                        tableHtml += '<thead><tr>';
-                        tableHtml +=
-                            '<th scope="col">Fire Station Name (फायर स्टेशनचे नाव)</th>';
-                        tableHtml += '<th scope="col">Type Of Vehicle (वाहन प्रकार)</th>';
-                        tableHtml += '<th scope="col">Vehicle Number (वाहन क्रमांक)</th>';
-                        tableHtml += '<th scope="col">No Of Fireman (फायरमनची संख्या)</th>';
-                        tableHtml +=
-                            '<th scope="col">Inform Call DateTime (कॉलची तारीख वेळ)</th>';
-                        tableHtml +=
-                            '<th scope="col">Vehicle Departure DateTime (वाहन सुटण्याची तारीख वेळ)</th>';
-                        tableHtml +=
-                            '<th scope="col">Vehicle Arrival DateTime (वाहनाच्या आगमनाची तारीख वेळ)</th>';
-                        tableHtml +=
-                            '<th scope="col">Vehicle Return DateTime (वाहन परतीची तारीख वेळ)</th>';
-                        tableHtml +=
-                            '<th scope="col">Time to return to the center (केंद्रावर परतण्याची वेळ)</th>';
-                        tableHtml += '<th scope="col">Total K.M (एकूण कि.मी)</th>';
-                        tableHtml += '<th scope="col">Pumping Hours (पंपिंग तास)</th>';
-                        tableHtml += '</tr></thead>';
-                        tableHtml += '<tbody>';
-                        // Loop through worker details
-                        data.additional_help_details.forEach(function(help) {
-                            tableHtml += '<tr>';
-                            tableHtml += '<td>' + help.name + '</td>';
-                            tableHtml += '<td>' + help.type_of_vehicle + '</td>';
-                            tableHtml += '<td>' + help.vehicle_number + '</td>';
-                            tableHtml += '<td>' + help.no_of_fireman + '</td>';
-                            tableHtml += '<td>' + help.inform_call_time + '</td>';
-                            tableHtml += '<td>' + help.vehicle_departure_time +
-                                '</td>';
-                            tableHtml += '<td>' + help.vehicle_arrival_time +
-                                '</td>';
-                            tableHtml += '<td>' + help.vehicle_return_time +
-                            '</td>';
-                            tableHtml += '<td>' + help
-                                .vehicle_return_to_center_time + '</td>';
-                            tableHtml += '<td>' + help.total_distance + '</td>';
-                            tableHtml += '<td>' + help.pumping_hours + '</td>';
-                            tableHtml += '</tr>';
-                        });
-                        tableHtml += '</tbody></table>';
-                    } else {
-                        tableHtml +=
-                            '<p class="text-center">No Additional Help Details available</p>';
+                    var v = data.vardi_ahaval_details;
+                    if (!v) {
+                        $('#slipDetails').html('<p class="text-center mb-0">No Vardi Ahaval Details available</p>');
+                        $('#viewSlipModal').modal('show');
+                        return;
                     }
 
-                    // Table 5: Occurrence Book Details
-                    if (data.occurance_book_details && Object.keys(data
-                            .occurance_book_details).length > 0) {
-                        tableHtml +=
-                            '<br><h3 class="text-center"> Occurrence Book Details (घटना पुस्तक तपशील) </h3><br>';
-                        tableHtml += '<table class="table table-bordered">';
-                        tableHtml += '<thead><tr>';
-                        tableHtml +=
-                            '<th scope="col">Occurrence Book Date (घटना पुस्तक तारीख)</th>';
-                        tableHtml +=
-                            '<th scope="col">Occurrence Book Description (घटना पुस्तक वर्णन)</th>';
-                        tableHtml +=
-                            '<th scope="col">Occurrence Book Remark (घटना पुस्तक टिप्पणी)</th>';
-                        tableHtml += '</tr></thead>';
-                        tableHtml += '<tbody>';
+                    var $viewCard = $('#editContainer #editForm > section.card').clone();
 
-                        tableHtml += '<tr>';
-                        tableHtml += '<td>' + data.occurance_book_details
-                            .occurance_book_date + '</td>';
-                        tableHtml += '<td>' + data.occurance_book_details
-                            .occurance_book_description + '</td>';
-                        tableHtml += '<td>' + data.occurance_book_details
-                            .occurance_book_remark + '</td>';
-                        tableHtml += '</tr>';
+                    // Remove form action buttons (Submit, Reset, Add) and validation spans
+                    $viewCard.find('.card-footer').remove();
+                    $viewCard.find('button').remove();
+                    $viewCard.find('.error-text').remove();
 
-                        tableHtml += '</tbody></table>';
-                    } else {
-                        tableHtml +=
-                            '<p class="text-center">No Occurrence Book Details available</p>';
-                    }
+                    var dt = typeof formatDateTimeLocal === 'function' ? formatDateTimeLocal : function(val) { return val || ''; };
 
-                    // Table 6: Occurrence Book Files
-                    if (data.occuranceBookPhotos && data.occuranceBookPhotos.length > 0) {
-                        tableHtml +=
-                            '<br><h3 class="text-center">Occurrence Book File Details (घटना पुस्तक फाइल तपशील)</h3><br>';
-                        tableHtml += '<table class="table table-bordered">';
-                        tableHtml += '<thead><tr>';
-                        tableHtml +=
-                            '<th scope="col">Occurrence Book files (घटना पुस्तक फाइल्स)</th>';
-                        tableHtml += '</tr></thead>';
-                        tableHtml += '<tbody>';
+                    populateVardiModalField($viewCard, 'space_loss', v.space_loss);
+                    populateVardiModalField($viewCard, 'vardi_name', v.vardi_name);
+                    populateVardiModalField($viewCard, 'vardi_contact_no', v.vardi_contact_no);
+                    populateVardiModalField($viewCard, 'vardi_place', v.vardi_place);
+                    populateVardiModalField($viewCard, 'vardi_business', v.vardi_business);
+                    populateVardiModalField($viewCard, 'vaparkarta_name', v.vaparkarta_name);
+                    populateVardiModalField($viewCard, 'owner_name', v.owner_name);
+                    populateVardiModalField($viewCard, 'vardi_time', dt(v.incident_time));
+                    populateVardiModalField($viewCard, 'first_vehicle_departing_date_time', dt(v.first_vehicle_departing_date_time));
+                    populateVardiModalField($viewCard, 'vardi_km', v.vardi_km);
+                    populateVardiModalField($viewCard, 'property_description', v.property_description || v.vardi_damage);
+                    populateVardiModalField($viewCard, 'vardi_construction', v.vardi_construction);
+                    populateVardiModalField($viewCard, 'vardi_insurance', v.vardi_insurance);
+                    populateVardiModalField($viewCard, 'vardi_uniform_type', v.vardi_uniform_type);
+                    populateVardiModalField($viewCard, 'vardi_approximate', v.vardi_approximate);
+                    populateVardiModalField($viewCard, 'reason_of_fire', v.reason_of_fire);
 
-                        data.occuranceBookPhotos.forEach(photo => {
-                            tableHtml += '<tr>';
-                            tableHtml += '<td><a href="{{ asset('storage') }}/' + photo
-                                .photo_path +
-                                '" target="_blank">View Document</a></td>';
-                            tableHtml += '</tr>';
-                        });
+                    populateVardiModalField($viewCard, 'direct_financial_loss', v.direct_financial_loss);
+                    populateVardiModalField($viewCard, 'financial_loss_saved', v.financial_loss_saved);
+                    populateVardiModalField($viewCard, 'structural_damage_to_build', v.structural_damage_to_build);
 
-                        tableHtml += '</tbody></table>';
-                    } else {
-                        tableHtml +=
-                            '<p class="text-center">No Occurrence Book Files Details available</p>';
-                    }
+                    populateVardiModalField($viewCard, 'time_of_departure_from_scene', dt(v.time_of_departure_from_scene || v.date_of_departure_from_scene));
+                    populateVardiModalField($viewCard, 'total_time', v.total_time);
+                    populateVardiModalField($viewCard, 'officer_name_present_at_last_moment', v.officer_name_present_at_last_moment);
+                    populateVardiModalField($viewCard, 'time_of_arrival_at_the_scene', dt(v.time_of_arrival_at_the_scene));
+                    populateVardiModalField($viewCard, 'vardi_leaving_time', dt(v.vardi_leaving_time));
+                    populateVardiModalField($viewCard, 'vardi_return_time', dt(v.vardi_return_time));
+                    populateVardiModalField($viewCard, 'vardi_total_distance', v.vardi_total_distance);
+                    populateVardiModalField($viewCard, 'vardi_pump_run', v.vardi_pump_run);
+                    populateVardiModalField($viewCard, 'vardi_officer_name', v.vardi_officer_name);
+                    populateVardiModalField($viewCard, 'vardi_employee_name', v.vardi_employee_name);
 
-                    // Display table in the modal
-                    $('#slipDetails').html(tableHtml);
+                    populateVardiModalField($viewCard, 'rescue_operation_description', v.rescue_operation_description);
 
-                    // Show the modal
+                    populateVardiModalField($viewCard, 'deceased_male', v.deceased_male);
+                    populateVardiModalField($viewCard, 'deceased_woman', v.deceased_woman);
+                    populateVardiModalField($viewCard, 'wounded_male', v.wounded_male);
+                    populateVardiModalField($viewCard, 'wounded_woman', v.wounded_woman);
+                    populateVardiModalField($viewCard, 'casualty_male', v.casualty_male);
+                    populateVardiModalField($viewCard, 'casualty_woman', v.casualty_woman);
+
+                    populateInjuredGroup($viewCard, '4', 'four', data.male_rescue_details, data.woman_rescue_details);
+                    populateInjuredGroup($viewCard, '5', 'five', data.male_rescue_details, data.woman_rescue_details);
+                    populateInjuredGroup($viewCard, '6', 'six', data.male_rescue_details, data.woman_rescue_details);
+
+                    populateVardiModalField($viewCard, 'book_no', v.book_no);
+                    populateVardiModalField($viewCard, 'page_no', v.page_no);
+
+                    // Prevent duplicate IDs and make all fields read-only
+                    $viewCard.find('[id]').removeAttr('id');
+                    $viewCard.find('label[for]').removeAttr('for');
+                    $viewCard.find('input, select, textarea').removeAttr('required').prop('disabled', true);
+
+                    $('#slipDetails').empty().append($viewCard);
                     $('#viewSlipModal').modal('show');
                 },
                 error: function(error) {
