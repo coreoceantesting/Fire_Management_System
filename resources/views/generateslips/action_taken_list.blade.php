@@ -649,7 +649,7 @@
                     tableHtml += '<th scope="col">Vehicle Departure Date & Time (वाहन सुटण्याची तारीख आणि वेळ)</th>';
                     tableHtml += '<th scope="col">Arrival Time (पोहचल्याची तारीख आणि वेळ)</th>';
                     tableHtml += '<th scope="col">Time of departure from the scene (घटनास्तळावरुन निघाल्याची तारीख आणि वेळ)</th>';
-                    tableHtml += '<th scope="col">Time of arrival at the centre (केंद्रामध्ये आल्याची वेळ)</th>';
+                    tableHtml += '<th scope="col">Time of arrival at the station (स्टेशनमध्ये आल्याची वेळ)</th>';
                     tableHtml += '<th scope="col">Total Distance In KM (एकूण अतंर)</th>';
                     tableHtml += '<th scope="col">Pumping hours (पंपिंग तास)</th>';
                     // ... (remaining headers here)

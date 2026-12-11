@@ -94,14 +94,14 @@
                                         <td>{{ $list->slip_status }}</td>
                                         <td class="text-nowrap">
                                             <div class="d-inline-flex flex-nowrap gap-1 align-items-center">
-                                                <button type="button"
-                                                        class="view-combine-details btn btn-secondary px-2 py-1"
-                                                        title="View Details"
-                                                        data-id="{{ $list->slip_id }}">
-                                                    <i data-feather="eye"></i>
-                                                </button>
-
                                                 @if ($type !== 'individual_all_3')
+                                                    <button type="button"
+                                                            class="view-combine-details btn btn-secondary px-2 py-1"
+                                                            title="View Details"
+                                                            data-id="{{ $list->slip_id }}">
+                                                        <i data-feather="eye"></i>
+                                                    </button>
+
                                                     <a href="{{ route('combine_report.pdf', [$list->slip_id, $type]) }}"
                                                        target="_blank"
                                                        class="btn btn-primary px-2 py-1"
@@ -109,15 +109,24 @@
                                                         <i data-feather="download"></i>
                                                     </a>
                                                 @else
-                                                    <button type="button"
-                                                            class="download-all-3 btn btn-primary px-2 py-1"
-                                                            title="Download All 3 PDFs (Slip, Occurance, Vardi Ahaval)"
-                                                            data-slip-id="{{ $list->slip_id }}"
-                                                            data-slip-url="{{ route('combine_report.slip_pdf', ['slipId' => $list->slip_id, 'download' => 1]) }}"
-                                                            data-occurance-url="{{ route('combine_report.occurance_pdf', ['slipId' => $list->slip_id, 'download' => 1]) }}"
-                                                            data-vardi-url="{{ route('combine_report.vardi_pdf', ['slipId' => $list->slip_id, 'download' => 1]) }}">
-                                                        <i data-feather="download"></i>
-                                                    </button>
+                                                    <a href="{{ route('combine_report.slip_pdf', ['slipId' => $list->slip_id, 'download' => 1]) }}"
+                                                       class="btn btn-primary btn-sm px-2 py-1 d-inline-flex align-items-center gap-1"
+                                                       title="Download Slip PDF">
+                                                        <i data-feather="download" style="width: 14px; height: 14px;"></i>
+                                                        <span>Slip</span>
+                                                    </a>
+                                                    <a href="{{ route('combine_report.occurance_pdf', ['slipId' => $list->slip_id, 'download' => 1]) }}"
+                                                       class="btn btn-info btn-sm px-2 py-1 d-inline-flex align-items-center gap-1"
+                                                       title="Download Occurance Book PDF">
+                                                        <i data-feather="download" style="width: 14px; height: 14px;"></i>
+                                                        <span>Occurance Book</span>
+                                                    </a>
+                                                    <a href="{{ route('combine_report.vardi_pdf', ['slipId' => $list->slip_id, 'download' => 1]) }}"
+                                                       class="btn btn-success btn-sm px-2 py-1 d-inline-flex align-items-center gap-1"
+                                                       title="Download Vardi Ahaval Report PDF">
+                                                        <i data-feather="download" style="width: 14px; height: 14px;"></i>
+                                                        <span>Vardi Ahaval Report</span>
+                                                    </a>
                                                 @endif
                                             </div>
                                         </td>
@@ -156,50 +165,6 @@
                 if (val === null || val === undefined || val === '') return '-';
                 return $('<div>').text(String(val)).html();
             }
-
-            function triggerFileDownload(blob, filename) {
-                var blobUrl = URL.createObjectURL(blob);
-                var link = document.createElement('a');
-                link.href = blobUrl;
-                link.download = filename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(function () {
-                    URL.revokeObjectURL(blobUrl);
-                }, 10000);
-            }
-
-            $(document).on('click', '.download-all-3', async function () {
-                var $btn = $(this);
-                var originalHtml = $btn.html();
-                var slipId = $btn.data('slip-id');
-                var files = [
-                    { url: $btn.data('slip-url'), filename: 'slip_' + slipId + '.pdf' },
-                    { url: $btn.data('occurance-url'), filename: 'occurance_book_' + slipId + '.pdf' },
-                    { url: $btn.data('vardi-url'), filename: 'vardi_ahaval_' + slipId + '.pdf' }
-                ];
-
-                $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
-
-                try {
-                    for (var i = 0; i < files.length; i++) {
-                        var response = await fetch(files[i].url, { credentials: 'same-origin' });
-                        if (!response.ok) {
-                            throw new Error('Failed to download ' + files[i].filename);
-                        }
-                        var blob = await response.blob();
-                        triggerFileDownload(blob, files[i].filename);
-                        if (i < files.length - 1) {
-                            await new Promise(function (resolve) { setTimeout(resolve, 350); });
-                        }
-                    }
-                } catch (err) {
-                    swal('Error!', err.message || 'Unable to download all 3 PDFs.', 'error');
-                } finally {
-                    $btn.prop('disabled', false).html(originalHtml);
-                }
-            });
 
             $(document).on('click', '.view-combine-details', function () {
                 var slipId = $(this).data('id');
