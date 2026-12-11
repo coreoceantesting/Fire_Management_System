@@ -157,7 +157,7 @@
                     @elseif($vardiAhavalData->reason_of_fire == 'Human')
                         मानवी (Human)
                     @else
-                        {{ $vardiAhavalData->reason_of_fire ?? '-' }}
+                        {{ !empty($vardiAhavalData->reason_of_fire) ? $vardiAhavalData->reason_of_fire : '-' }}
                     @endif
                 </td>
             </tr>
@@ -593,9 +593,9 @@
                           <th scope="col">वाहन प्रकार</th>
                           <th scope="col">वाहन क्रमांक</th>
                           <th scope="col">वाहन सुटण्याची तारीख वेळ</th>
-                          <th scope="col">वाहनाच्या आगमनाची तारीख वेळ</th>
-                          <th scope="col">पोहचण्याची तारीख वेळ</th>
-                          <th scope="col">केंद्रावर परतण्याची वेळ</th>
+                          <th scope="col">वाहन घटनास्थळी पोहोचण्याची वेळ</th>
+                          <th scope="col">घटनास्थळी निघण्याची वेळ</th>
+                          <th scope="col">वाहन केंद्रावर परतण्याची वेळ</th>
                           <th scope="col">एकूण कि.मी</th>
                           <th scope="col">पंपिंग तास</th>
                         </tr>

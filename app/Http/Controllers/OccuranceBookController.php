@@ -40,11 +40,13 @@ class OccuranceBookController extends Controller
         $slipActionFormData = DB::table('slip_action_form')->select('*')->where('slip_id', $slipId)->first();
 
         // Fetch worker details from on_field_worker_details with designation name
-        $workerDetails = DB::table('on_field_worker_details')
-            ->select('on_field_worker_details.worker_name', 'designations.designation_name')
-            ->join('designations', 'on_field_worker_details.worker_designation', '=', 'designations.designation_id')
-            ->where('on_field_worker_details.slip_action_form_id', $slipActionFormData->slip_action_form_id)
-            ->get();
+        $workerDetails = $slipActionFormData
+            ? DB::table('on_field_worker_details')
+                ->select('on_field_worker_details.worker_name', 'designations.designation_name')
+                ->join('designations', 'on_field_worker_details.worker_designation', '=', 'designations.designation_id')
+                ->where('on_field_worker_details.slip_action_form_id', $slipActionFormData->slip_action_form_id)
+                ->get()
+            : collect();
 
         $additionalHelpDetails = DB::table('additional_help_details')
             ->select(
@@ -396,9 +398,9 @@ class OccuranceBookController extends Controller
                     // 'area_damage' => 'required',
                     // 'space_loss' => 'required', // Already in base rules
                     // 'property_loss' => 'required',
-                    'officer_name_present_at_last_moment' => 'required|regex:/^[\p{L}\p{M}\s]+$/u',
+                    'officer_name_present_at_last_moment' => 'required|regex:/^[\p{L}\p{M}\s,]+$/u',
                     // 'date_of_departure_from_scene' => 'required',
-                    'time_of_departure_from_scene' => ['required', 'date_format:Y-m-d\TH:i,Y-m-d\TH:i:s,Y-m-d H:i,Y-m-d H:i:s', 'regex:/^(19|20)\d{2}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?$/'],
+                    'time_of_departure_from_scene' => ['nullable', 'date_format:Y-m-d\TH:i,Y-m-d\TH:i:s,Y-m-d H:i,Y-m-d H:i:s', 'regex:/^(19|20)\d{2}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?$/'],
                     'total_time' => 'required',
                     // 'total_hour' => 'required',
                     'male_one' => 'nullable',
@@ -438,6 +440,7 @@ class OccuranceBookController extends Controller
             $customMessages = [
                 'first_vehicle_departing_date_time.*' => 'कृपया पहिल्या वाहनाची सुटण्याची वैध तारीख आणि वेळ निवडा (वर्ष ४ अंकी असावे) / Please enter a valid departure date & time.',
                 'time_of_departure_from_scene.*' => 'कृपया घटनास्तळावरुन निघाल्याची वैध तारीख आणि वेळ निवडा (वर्ष ४ अंकी असावे) / Please enter a valid departure date & time.',
+                'officer_name_present_at_last_moment.regex' => 'अधिकाऱ्याच्या नावात फक्त अक्षरे, स्पेस आणि स्वल्पविराम (,) वापरता येतील (विशेष चिन्हे वापरू नका) / Only letters, spaces, and commas (,) are allowed in officer name.',
             ];
 
             $request->validate($rules, $customMessages);
@@ -459,10 +462,11 @@ class OccuranceBookController extends Controller
                 $timeOfArrival = null;
             }
 
+            $departureFromSceneInput = $request->input('time_of_departure_from_scene') ?: $request->input('vardi_leaving_time');
             $dateOfDeparture = !empty($request->input('date_of_departure_from_scene'))
                 ? date('Y-m-d H:i:s', strtotime($request->input('date_of_departure_from_scene')))
-                : (!empty($request->input('time_of_departure_from_scene'))
-                    ? date('Y-m-d H:i:s', strtotime($request->input('time_of_departure_from_scene')))
+                : (!empty($departureFromSceneInput)
+                    ? date('Y-m-d H:i:s', strtotime($departureFromSceneInput))
                     : null);
 
             // Store data in the database
@@ -490,7 +494,7 @@ class OccuranceBookController extends Controller
                 'property_loss' => $request->input('property_loss'),
                 'officer_name_present_at_last_moment' => $request->input('officer_name_present_at_last_moment'),
                 'date_of_departure_from_scene' => $dateOfDeparture,
-                'time_of_departure_from_scene' => $request->input('time_of_departure_from_scene'),
+                'time_of_departure_from_scene' => $departureFromSceneInput,
                 'total_time' => $request->input('total_time'),
                 'total_hour' => $request->input('total_hour'),
                 'male_one' => $request->input('male_one'),
@@ -890,6 +894,7 @@ class OccuranceBookController extends Controller
             $customMessages = [
                 'first_vehicle_departing_date_time.*' => 'कृपया पहिल्या वाहनाची सुटण्याची वैध तारीख आणि वेळ निवडा (वर्ष ४ अंकी असावे) / Please enter a valid departure date & time.',
                 'time_of_departure_from_scene.*' => 'कृपया घटनास्तळावरुन निघाल्याची वैध तारीख आणि वेळ निवडा (वर्ष ४ अंकी असावे) / Please enter a valid departure date & time.',
+                'officer_name_present_at_last_moment.regex' => 'अधिकाऱ्याच्या नावात फक्त अक्षरे, स्पेस आणि स्वल्पविराम (,) वापरता येतील (विशेष चिन्हे वापरू नका) / Only letters, spaces, and commas (,) are allowed in officer name.',
             ];
 
             $request->validate($rules, $customMessages);
@@ -910,10 +915,11 @@ class OccuranceBookController extends Controller
                 $timeOfArrival = null;
             }
 
+            $departureFromSceneInput = $request->input('time_of_departure_from_scene') ?: $request->input('vardi_leaving_time');
             $dateOfDeparture = !empty($request->input('date_of_departure_from_scene'))
                 ? date('Y-m-d H:i:s', strtotime($request->input('date_of_departure_from_scene')))
-                : (!empty($request->input('time_of_departure_from_scene'))
-                    ? date('Y-m-d H:i:s', strtotime($request->input('time_of_departure_from_scene')))
+                : (!empty($departureFromSceneInput)
+                    ? date('Y-m-d H:i:s', strtotime($departureFromSceneInput))
                     : null);
 
             // Store data in the database
@@ -938,7 +944,7 @@ class OccuranceBookController extends Controller
                 'property_loss' => $request->input('property_loss'),
                 'officer_name_present_at_last_moment' => $request->input('officer_name_present_at_last_moment'),
                 'date_of_departure_from_scene' => $dateOfDeparture,
-                'time_of_departure_from_scene' => $request->input('time_of_departure_from_scene'),
+                'time_of_departure_from_scene' => $departureFromSceneInput,
                 'total_time' => $request->input('total_time'),
                 'total_hour' => $request->input('total_hour'),
                 'male_one' => $request->input('male_one'),

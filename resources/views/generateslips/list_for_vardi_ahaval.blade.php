@@ -227,22 +227,6 @@
                                 <input class="form-control" id="vardi_time" name="vardi_time" type="datetime-local" min="1900-01-01T00:00" max="2099-12-31T23:59">
                                 <span class="text-danger error-text vardi_time_err"></span>
                             </div>
-
-                            {{-- <div class="col-md-4">
-                                <label class="col-form-label" for="time_of_arrival_at_the_scene">Vardi's Time of first
-                                    vehicle release on uniform (वर्दीवर पहिले वाहन सोडल्याची वेळ)<span
-                                        class="text-danger">*</span></label>
-                                <input class="form-control" id="time_of_arrival_at_the_scene"
-                                    name="time_of_arrival_at_the_scene" type="datetime-local">
-                                <span class="text-danger error-text time_of_arrival_at_the_scene_err"></span>
-                            </div> --}}
-                            <div class="col-md-4">
-                                <label class="col-form-label" for="first_vehicle_departing_date_time">Vehicle Departure Date & Time (वर्दीवर पहिले वाहन सोडल्याची वेळ)<span
-                                        class="text-danger">*</span></label>
-                                <input class="form-control" id="first_vehicle_departing_date_time"
-                                    name="first_vehicle_departing_date_time" type="datetime-local" min="1900-01-01T00:00" max="2099-12-31T23:59">
-                                <span class="text-danger error-text first_vehicle_departing_date_time_err"></span>
-                            </div>
                             {{-- <div class="col-md-4">
                                 <label class="col-form-label" for="distance">Distance from the main fire
                                     station/substation of the incident site (approximate) / ( घटना स्थळाचे मुख्य
@@ -311,11 +295,8 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="reason_of_fire">Reason of Fire (आगीचे कारण)</label>
-                                <select name="reason_of_fire" id="reason_of_fire" class="form-control">
-                                    <option value="">--Select Reason of Fire--</option>
-                                    <option value="Natural">Natural (नैसर्गिक)</option>
-                                    <option value="Human">Human (मानवी)</option>
-                                </select>
+                                <input class="form-control" id="reason_of_fire" name="reason_of_fire" type="text"
+                                    placeholder="Enter Reason of Fire">
                                 <span class="text-danger error-text reason_of_fire_err"></span>
                             </div>
                         </div>
@@ -411,12 +392,11 @@
                                 <span class="text-danger error-text possible_cause_of_fire_err"></span>
                             </div> --}}
                             <div class="col-md-4">
-                                <label class="col-form-label" for="time_of_departure_from_scene">Departure Date & Time(घटनास्थळी वाहन सोडलेली दिनांक व वेळ)<span
-                                        class="text-danger">*</span>
-                                </label>
-                                <input class="form-control" type="datetime-local" name="time_of_departure_from_scene"
-                                    id="time_of_departure_from_scene" min="1900-01-01T00:00" max="2099-12-31T23:59" placeholder="Select date and time" required>
-                                <span class="text-danger error-text time_of_departure_from_scene_err"></span>
+                                <label class="col-form-label" for="first_vehicle_departing_date_time">Vehicle Departure Date & Time (वर्दीवर पहिले वाहन सोडल्याची वेळ)<span
+                                        class="text-danger">*</span></label>
+                                <input class="form-control" id="first_vehicle_departing_date_time"
+                                    name="first_vehicle_departing_date_time" type="datetime-local" min="1900-01-01T00:00" max="2099-12-31T23:59">
+                                <span class="text-danger error-text first_vehicle_departing_date_time_err"></span>
                             </div>
                             <div class="col-md-4">
                                 <label class="col-form-label" for="total_time">Total time worked on site (
@@ -1128,7 +1108,7 @@
             var slipId = $(this).data('id');
 
             $.ajax({
-                url: '/view-action-taken-slip/' + slipId,
+                url: "{{ route('view_action_taken_slip', ':slipId') }}".replace(':slipId', slipId),
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
@@ -1171,7 +1151,6 @@
                     populateVardiModalField($viewCard, 'financial_loss_saved', v.financial_loss_saved);
                     populateVardiModalField($viewCard, 'structural_damage_to_build', v.structural_damage_to_build);
 
-                    populateVardiModalField($viewCard, 'time_of_departure_from_scene', dt(v.time_of_departure_from_scene || v.date_of_departure_from_scene));
                     populateVardiModalField($viewCard, 'total_time', v.total_time);
                     populateVardiModalField($viewCard, 'officer_name_present_at_last_moment', v.officer_name_present_at_last_moment);
                     populateVardiModalField($viewCard, 'time_of_arrival_at_the_scene', dt(v.time_of_arrival_at_the_scene));
@@ -2057,7 +2036,6 @@
         'property_description',
         // 'possible_cause_of_fire',
         'officer_name_present_at_last_moment',
-        'time_of_departure_from_scene',
         'total_time',
         // 'total_hour',
         'vardi_time',

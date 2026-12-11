@@ -699,7 +699,7 @@
                         tableHtml += '<th scope="col">No Of Fireman (फायरमनची संख्या)</th>';
                         tableHtml += '<th scope="col">Inform Call DateTime (कॉलची तारीख वेळ)</th>';
                         tableHtml += '<th scope="col">Vehicle Departure DateTime (वाहन सुटण्याची तारीख वेळ)</th>';
-                        tableHtml += '<th scope="col">Vehicle Arrival DateTime (वाहनाच्या आगमनाची तारीख वेळ)</th>';
+                        tableHtml += '<th scope="col">Vehicle Arrival DateTime (वाहन घटनास्थळी पोहोचण्याची वेळ)</th>';
                         tableHtml += '<th scope="col">Vehicle Return DateTime (वाहन परतीची तारीख वेळ)</th>';
                         tableHtml += '<th scope="col">Time to return to the center (केंद्रावर परतण्याची वेळ)</th>';
                         tableHtml += '<th scope="col">Total K.M (एकूण कि.मी)</th>';
