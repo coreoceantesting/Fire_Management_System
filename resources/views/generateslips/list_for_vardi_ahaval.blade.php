@@ -960,8 +960,10 @@
                                         <td>{{ $list->slip_status }}</td>
                                         <td>
                                             @can('actionpermissions.view_generate_slip')
-                                                <button class="view-element btn btn-secondary px-2 py-1" title="View Slip"
-                                                    data-id="{{ $list->slip_id }}"><i data-feather="eye"></i></button>
+                                                @if ($list->is_vardi_ahaval_submitted == '1')
+                                                    <button class="view-element btn btn-secondary px-2 py-1" title="View Slip"
+                                                        data-id="{{ $list->slip_id }}"><i data-feather="eye"></i></button>
+                                                @endif
                                             @endcan
                                             @can('actionpermissions.create_vardi_book')
                                                 @if ($list->is_vardi_ahaval_submitted == '0')
