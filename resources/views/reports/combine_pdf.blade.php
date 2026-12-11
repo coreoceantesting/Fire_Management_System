@@ -143,15 +143,32 @@
     </style>
 </head>
 <body>
+    @php
+        $isCombinedSlipAndOccurance = in_array('slip', $sections, true) && in_array('occurance', $sections, true);
+    @endphp
     @foreach($sections as $index => $section)
         @if($index > 0)
             <pagebreak />
         @endif
 
         @if($section === 'slip')
-            <div class="slip-section">
-                @include('generateslips.partials.slip_content', $slipPdfData)
-            </div>
+            @if($isCombinedSlipAndOccurance)
+                <div class="occurance-section">
+                    <div class="occurance-container">
+                        <p style="text-align:left; margin: 0;">Sr.No :- {{ $slipData->slip_unique_number ?? '-' }}</p>
+                        <p style="text-align:center; margin: 4px 0;">
+                            <img src="{{ public_path('/admin/images/Panvel_Municipal_Corporation.png') }}" height="80" width="80" alt="Panvel Municipal Corporation Logo">
+                        </p>
+                        <h3 style="text-align:center; margin: 4px 0;"><b>पनवेल महानगरपालिका अग्निशमन सेवा</b></h3>
+                        <hr>
+                        @include('generateslips.partials.occurance_slip_details')
+                    </div>
+                </div>
+            @else
+                <div class="slip-section">
+                    @include('generateslips.partials.slip_content', $slipPdfData)
+                </div>
+            @endif
         @elseif($section === 'occurance')
             <div class="occurance-section">
                 @include('generateslips.partials.occurance_book_content')
