@@ -458,129 +458,75 @@
 
         <hr>
         <h4 class="text-center">४. जखमीबाबतची माहिती </h4>
-        <div class="row rescuetable">
-            <div class="col-md-4">
-               <table>
-                    <caption class="text-center"><b>मयत</b></caption>
-                    <tr>
-                        <th>पुरुष संख्या</th>
-                        <th>स्त्री संख्या</th>
-                    </tr>
-                    <tr>
-                        <td>{{$vardiAhavalData->deceased_male}}</td>
-                        <td>{{$vardiAhavalData->deceased_woman}}</td>
-                    </tr>
-                </table>
-
-                <table>
-                    <caption class="text-center" style="padding:10px"><b>व्यक्तींचे नाव</b></caption>
-                    <tr>
-                        <th>पुरुषांचे नाव</th>
-                        <th>महिलांचे नाव</th>
-                    </tr>
+        @php
+            $injuryCategories = [
+                [
+                    'title' => 'मयत',
+                    'male_count' => $vardiAhavalData->deceased_male ?? '-',
+                    'female_count' => $vardiAhavalData->deceased_woman ?? '-',
+                    'type' => 4,
+                ],
+                [
+                    'title' => 'Injured (जखमी)',
+                    'male_count' => $vardiAhavalData->wounded_male ?? '-',
+                    'female_count' => $vardiAhavalData->wounded_woman ?? '-',
+                    'type' => 5,
+                ],
+                [
+                    'title' => 'Critically Injured (गंभीर जखमी)',
+                    'male_count' => $vardiAhavalData->casualty_male ?? '-',
+                    'female_count' => $vardiAhavalData->casualty_woman ?? '-',
+                    'type' => 6,
+                ],
+            ];
+        @endphp
+        <table class="injured-grid-table">
+            <tr>
+                @foreach($injuryCategories as $category)
+                    <td class="injured-grid-cell">
+                        <table class="injured-subtable">
+                            <tr>
+                                <th colspan="2" class="injured-category-title"><b>{{ $category['title'] }}</b></th>
+                            </tr>
+                            <tr>
+                                <th class="injured-half-col">पुरुष संख्या</th>
+                                <th class="injured-half-col">स्त्री संख्या</th>
+                            </tr>
+                            <tr>
+                                <td>{{ $category['male_count'] }}</td>
+                                <td>{{ $category['female_count'] }}</td>
+                            </tr>
+                        </table>
+                    </td>
+                @endforeach
+            </tr>
+            <tr>
+                @foreach($injuryCategories as $category)
                     @php
-                        $male_rescue_details_array = $male_rescue_details[4] ?? [];
-                        $woman_rescue_details_array = $woman_rescue_details[4] ?? [];
-                        $maxRows = max(count($male_rescue_details_array), count($woman_rescue_details_array));
+                        $maleList = collect($male_rescue_details[$category['type']] ?? [])->values();
+                        $femaleList = collect($woman_rescue_details[$category['type']] ?? [])->values();
+                        $maxRows = max($maleList->count(), $femaleList->count());
                     @endphp
-                    @for ($i = 0; $i < $maxRows; $i++)
-                        <tr>
-                            <td>
-                                @if (isset($male_rescue_details_array[$i]))
-                                    {{ $male_rescue_details_array[$i]->male_name }}
-                                @endif
-                            </td>
-                            <td>
-                                @if (isset($woman_rescue_details_array[$i]))
-                                    {{ $woman_rescue_details_array[$i]->women_name }}
-                                @endif
-                            </td>
-                        </tr>
-                    @endfor
-                </table>
-
-            </div>
-            <div class="col-md-4">
-               <table>
-                    <caption class="text-center"><b>Injured (जखमी)</b></caption>
-                    <tr>
-                        <th>पुरुष संख्या</th>
-                        <th>स्त्री संख्या</th>
-                    </tr>
-                    <tr>
-                        <td>{{$vardiAhavalData->wounded_male}}</td>
-                        <td>{{$vardiAhavalData->wounded_woman}}</td>
-                    </tr>
-                </table>
-
-                <table>
-                    <caption class="text-center" style="padding:10px"><b>व्यक्तींचे नाव</b></caption>
-                    <tr>
-                        <th>पुरुषांचे नाव</th>
-                        <th>महिलांचे नाव</th>
-                    </tr>
-                    @php
-                        $male_rescue_details_array = $male_rescue_details[5] ?? [];
-                        $woman_rescue_details_array = $woman_rescue_details[5] ?? [];
-                        $maxRows = max(count($male_rescue_details_array), count($woman_rescue_details_array));
-                    @endphp
-                    @for ($i = 0; $i < $maxRows; $i++)
-                        <tr>
-                            <td>
-                                @if (isset($male_rescue_details_array[$i]))
-                                    {{ $male_rescue_details_array[$i]->male_name }}
-                                @endif
-                            </td>
-                            <td>
-                                @if (isset($woman_rescue_details_array[$i]))
-                                    {{ $woman_rescue_details_array[$i]->women_name }}
-                                @endif
-                            </td>
-                        </tr>
-                    @endfor
-                </table>
-            </div>
-            <div class="col-md-4">
-               <table>
-                    <caption class="text-center"><b>Critically Injured (गंभीर जखमी)</b></caption>
-                    <tr>
-                        <th>पुरुष संख्या</th>
-                        <th>स्त्री संख्या</th>
-                    </tr>
-                    <tr>
-                        <td>{{$vardiAhavalData->casualty_male}}</td>
-                        <td>{{$vardiAhavalData->casualty_woman}}</td>
-                    </tr>
-                </table>
-
-                <table>
-                    <caption class="text-center" style="padding:10px"><b>व्यक्तींचे नाव</b></caption>
-                    <tr>
-                        <th>पुरुषांचे नाव</th>
-                        <th>महिलांचे नाव</th>
-                    </tr>
-                    @php
-                        $male_rescue_details_array = $male_rescue_details[6] ?? [];
-                        $woman_rescue_details_array = $woman_rescue_details[6] ?? [];
-                        $maxRows = max(count($male_rescue_details_array), count($woman_rescue_details_array));
-                    @endphp
-                    @for ($i = 0; $i < $maxRows; $i++)
-                        <tr>
-                            <td>
-                                @if (isset($male_rescue_details_array[$i]))
-                                    {{ $male_rescue_details_array[$i]->male_name }}
-                                @endif
-                            </td>
-                            <td>
-                                @if (isset($woman_rescue_details_array[$i]))
-                                    {{ $woman_rescue_details_array[$i]->women_name }}
-                                @endif
-                            </td>
-                        </tr>
-                    @endfor
-                </table>
-            </div>
-        </div>
+                    <td class="injured-grid-cell">
+                        <table class="injured-subtable">
+                            <tr>
+                                <th colspan="2"><b>व्यक्तींचे नाव</b></th>
+                            </tr>
+                            <tr>
+                                <th class="injured-half-col">पुरुषांचे नाव</th>
+                                <th class="injured-half-col">महिलांचे नाव</th>
+                            </tr>
+                            @for ($i = 0; $i < $maxRows; $i++)
+                                <tr>
+                                    <td>{{ isset($maleList[$i]) ? $maleList[$i]->male_name : '' }}</td>
+                                    <td>{{ isset($femaleList[$i]) ? $femaleList[$i]->women_name : '' }}</td>
+                                </tr>
+                            @endfor
+                        </table>
+                    </td>
+                @endforeach
+            </tr>
+        </table>
 
         <hr>
         <h4 class="text-center">५. घटना पुस्तकाचा तपशील </h4>
@@ -665,9 +611,14 @@
         <p style="text-align: left">अशाप्रकारे विझविली :- {{ optional($actionTakenData)->number_of_vehicle ?? '-' }} , @foreach($additionalHelpDetails as $no) {{ $no->vehicle_number }}, @endforeach या  वाहनाच्या होजरीलच्या सहाय्याने आग पूर्णपणे  विझवली .</p>
         <p style="text-align: left">सदर घटनेची नोंद अग्निशमन केंद्र, पनवेल महानगरपालिका येथील घटनापुस्तक क्रमांक {{$vardiAhavalData->book_no}} मध्ये पुष्ठ क्र . {{$vardiAhavalData->page_no}} वर घेतलेली आहे . </p>
         <p style="text-align: left">सदरचा  नमुना(फॉरमॅट) हा स्टेट फायर एडवाइजरी काउंसिल यांनी दिलेल्या मार्गदर्शन तत्वावरून आहे .</p>
-        <ul style="list-style-type:none; text-align:right; padding-top:8rem;">
-            <li>मुख्य अग्निशमन अधिकारी</li>
-            <li>पनवेल महानगरपालिका</li>
-        </ul>
+        <table class="signature-table">
+            <tr>
+                <td class="signature-spacer"></td>
+                <td class="signature-box">
+                    <b>मुख्य अग्निशमन अधिकारी</b><br>
+                    पनवेल महानगरपालिका, पनवेल
+                </td>
+            </tr>
+        </table>
 
     </div>

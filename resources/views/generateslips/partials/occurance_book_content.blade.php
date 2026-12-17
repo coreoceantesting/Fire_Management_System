@@ -146,8 +146,13 @@
     </table>
     @endif
 
-    <ul style="list-style-type:none; text-align:right; padding-top:4rem; margin: 0;">
-        <li>मुख्य अग्निशमन अधिकारी</li>
-        <li>पनवेल महानगरपालिका</li>
-    </ul>
+    <table class="signature-table">
+        <tr>
+            <td class="signature-spacer"></td>
+            <td class="signature-box">
+                <b>मुख्य अग्निशमन अधिकारी</b><br>
+                पनवेल महानगरपालिका, पनवेल
+            </td>
+        </tr>
+    </table>
 </div>

@@ -134,11 +134,69 @@
             font-weight: bold;
             margin-bottom: 0.5rem;
         }
+        .vardi-section table.injured-grid-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 16px;
+            border: 0px solid black !important;
+        }
+        .vardi-section table.injured-grid-table td.injured-grid-cell {
+            width: 33.33%;
+            vertical-align: top;
+            border: 0px solid black !important;
+            padding: 0 4px 10px 4px;
+            text-align: center;
+        }
+        .vardi-section table.injured-subtable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 0;
+        }
+        .vardi-section table.injured-subtable th,
+        .vardi-section table.injured-subtable td {
+            padding: 6px 4px;
+            text-align: center;
+            border: 1px solid black !important;
+            font-size: 11px;
+        }
+        .vardi-section table.injured-subtable th.injured-category-title {
+            height: 36px;
+            vertical-align: middle;
+        }
+        .vardi-section table.injured-subtable th.injured-half-col {
+            width: 50%;
+        }
         .vardi-section .vardi th,
         .vardi-section .vardi td {
             padding: 3px;
             text-align: left;
             border: 0px solid black !important;
+        }
+        .occurance-section table.signature-table,
+        .vardi-section table.signature-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0;
+            margin-bottom: 0;
+            border: 0px solid black !important;
+        }
+        .occurance-section table.signature-table td,
+        .vardi-section table.signature-table td {
+            border: 0px solid black !important;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .occurance-section table.signature-table td.signature-spacer,
+        .vardi-section table.signature-table td.signature-spacer {
+            width: 60%;
+        }
+        .occurance-section table.signature-table td.signature-box,
+        .vardi-section table.signature-table td.signature-box {
+            width: 40%;
+            padding-top: 70px;
+            text-align: center;
+            vertical-align: top;
         }
     </style>
 </head>

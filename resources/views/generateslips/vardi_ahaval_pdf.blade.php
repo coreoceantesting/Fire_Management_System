@@ -91,10 +91,74 @@
             margin-bottom: 0.5rem;
         }
 
+        table.injured-grid-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 0px solid black !important;
+        }
+
+        table.injured-grid-table td.injured-grid-cell {
+            width: 33.33%;
+            vertical-align: top;
+            border: 0px solid black !important;
+            padding: 0 4px 10px 4px;
+            text-align: center;
+        }
+
+        table.injured-subtable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 0;
+        }
+
+        table.injured-subtable th,
+        table.injured-subtable td {
+            padding: 6px 4px;
+            text-align: center;
+            border: 1px solid black !important;
+            font-size: 11px;
+        }
+
+        table.injured-subtable th.injured-category-title {
+            height: 36px;
+            vertical-align: middle;
+        }
+
+        table.injured-subtable th.injured-half-col {
+            width: 50%;
+        }
+
         .vardi th, .vardi td {
             padding: 3px;
             text-align: left;
             border: 0px solid black!important;
+        }
+
+        table.signature-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0;
+            margin-bottom: 0;
+            border: 0px solid black !important;
+        }
+
+        table.signature-table td {
+            border: 0px solid black !important;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        table.signature-table td.signature-spacer {
+            width: 60%;
+        }
+
+        table.signature-table td.signature-box {
+            width: 40%;
+            padding-top: 70px;
+            text-align: center;
+            vertical-align: top;
         }
     </style>
 </head>
